@@ -1,3 +1,60 @@
+# Product
+
+A site for friends and family: people share what they loved in 2026 (new in
+2026 or discovered in 2026), then see what everyone else picked. Most people
+answering are in the US, Sweden and Finland, but nothing is tied to those.
+
+## Decisions
+
+These were settled while designing it. Keep the app this simple: don't
+bring any of the dropped features back without asking.
+
+- **No accounts.** No sign-in, no email, no editing after you share, no
+  admin page. Open/close answers and remove spam directly in the database
+  (see README).
+- **Screens:** a welcome note, the share form and the Everyone page. A
+  Spotify Wrapped-style recap and a world map were tried and dropped.
+- **Form:** a name (required), an emoji for your bubble, then seven
+  optional categories in a fixed order (`src/lib/categories.ts`), each a
+  title plus an optional "why". At least one pick is required.
+- **Emoji:** any emoji, but each can only be used once (first come, first
+  served, enforced by a unique column). The picker is our own, built on
+  `emojibase-data`, because it has to hide emoji that are already taken.
+  There is no preset set of emoji to choose from.
+- **Country** comes from Cloudflare's `CF-IPCountry` header. The flags row
+  on the Everyone page is built from whatever countries actually answered.
+- **Everyone page:** two views, Bubbles and List. Anyone with the link can
+  browse, whether or not they've answered. Bubbles size themselves to fit
+  how many people answered. The List shows every pick on its own row, with
+  no grouping or "x3" counts, since exact repeats are rare.
+- **Year:** lives only in `YEAR` in `src/lib/config.ts`, so next year is a
+  one-line change.
+
+## Look and feel
+
+- Light mode only, on a soft off-white background
+- One recurring accent color (yellow) for primary buttons, filled form
+  cards and the active tab. Avoid adding a second loud color.
+- Calm screens, with the fun coming from the content: people's emoji
+  bubbles and the 🦫 mascot, a yellow bubble that drifts around the welcome
+  page behind the text without spinning
+- Flat and clean: round bubbles, no shadows on bubbles, straight cards.
+  Hand-drawn, skewed or wobbly styling was tried on buttons, cards and
+  bubbles and rejected everywhere.
+- The welcome page is a plain note: a normal-size question, two short
+  lines, one button and a link. No hero, no big headline, no app name on
+  the page.
+
+## Hosting
+
+Runs on the homelab box like cawgates, with the stacks in the
+[homelab](https://github.com/WanderingBrooks/homelab) repo. Only the dev
+stack (`stacks/what-did-you-love-in-2026-dev`, port 3002) exists so far.
+Production is planned at `2026.ajasonb.xyz`, following the cawgates pattern:
+its own Postgres and cloudflared, a `deploy.sh` target, nightly backups and
+a Gatus check. The dev stack bind-mounts this checkout by its path, so moving
+or renaming the folder means updating that path in the homelab compose file.
+
 # Coding Preferences
 
 ## TypeScript
