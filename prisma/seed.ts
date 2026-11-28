@@ -201,6 +201,12 @@ const SAMPLES: Sample[] = [
 ];
 
 const main = async () => {
+  if (env.NODE_ENV !== 'development') {
+    throw new Error(
+      `Refusing to seed: NODE_ENV is ${env.NODE_ENV}. The seed deletes every response, so it only runs in development.`,
+    );
+  }
+
   await prisma.response.deleteMany();
 
   // One at a time so createdAt (and so bubble colors) follow this order
