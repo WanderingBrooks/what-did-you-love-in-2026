@@ -75,10 +75,18 @@ const EmojiPicker = ({
   const [query, setQuery] = useState('');
   const searchRef = useRef<HTMLInputElement>(null);
 
+  // Once, on open. Only focus search with a mouse: on a touch screen it pops
+  // up the keyboard, and when that closes again on your first tap the panel
+  // jumps, so the tap can land on a different emoji.
   useEffect(() => {
     loadEmojis().then(setEmojis);
-    searchRef.current?.focus({ preventScroll: true });
 
+    if (window.matchMedia('(pointer: fine)').matches) {
+      searchRef.current?.focus({ preventScroll: true });
+    }
+  }, []);
+
+  useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         onClose();
