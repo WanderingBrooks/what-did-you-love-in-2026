@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// One row per person who shared. Answers can't be edited, so there's no
+// updatedAt. To remove spam or a duplicate, delete the row by hand.
+model Response {
+  id        String   @id @default(uuid())
+  name      String
+  // Unique: whoever picks an emoji first gets it
+  emoji     String   @unique
+  // ISO 3166-1 alpha-2 code from Cloudflare's CF-IPCountry header. Null when
+  // the header is missing or unknown (local dev, Tor).
+  country   String?
+  // { [category]: { title, why } } for the categories they filled in. See
+  // src/lib/categories.ts for the keys.
+  picks     Json
+  createdAt DateTime @default(now())
+}
+
+// Single row (id 1). Answers are open while closesAt is null or in the
+// future. Close them now with:
+//   UPDATE "Setting" SET "closesAt" = now() WHERE id = 1;
+model Setting {
+  id       Int       @id @default(1)
+  closesAt DateTime?
+}

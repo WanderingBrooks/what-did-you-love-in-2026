@@ -1,0 +1,16 @@
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.sm {
+  width: 34px;
+  height: 34px;
+}
+
+.lg {
+  width: 60px;
+  height: 60px;
+}

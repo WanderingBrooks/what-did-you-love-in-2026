@@ -1,0 +1,88 @@
+{
+  "meta": {
+    "title": "What did you love in {year}?",
+    "description": "Share the movies, music, podcasts and anything else you loved in {year}, then see what everyone else picked."
+  },
+  "home": {
+    "title": "What did you love in {year}?",
+    "intro": "A movie, an album, a podcast episode, a book. New this year or new to you.",
+    "intro2": "Share a few, then see what everyone else picked.",
+    "add": "Add yours",
+    "browse": "Or just look around →",
+    "closedTitle": "Thanks to everyone who shared.",
+    "closedIntro": "Answers are closed. Here's what everyone passed on.",
+    "closedBrowse": "See what everyone loved"
+  },
+  "share": {
+    "title": "What did you love in {year}?",
+    "intro": "New in {year} or new to you, both count. Skip anything. A \"why\" is optional but makes it more fun to read.",
+    "nameLabel": "Your name",
+    "nameHint": "so people know it's you",
+    "namePlaceholder": "First name or nickname",
+    "from": "Answering from {flag} {country}",
+    "final": "Answers can't be changed after you share.",
+    "emojiLabel": "Pick your bubble",
+    "emojiHint": "shows on the Everyone page",
+    "chooseEmoji": "Choose a different emoji",
+    "emojiNote": "Any emoji works, as long as nobody picked it first.",
+    "emojiYours": "{emoji} is yours.",
+    "optional": "optional",
+    "added": "✓ added",
+    "whyPlaceholder": "Why? (optional)",
+    "submit": "Share {count, plural, =0 {your picks} one {# pick} other {# picks}} →",
+    "submitting": "Sharing…"
+  },
+  "picker": {
+    "search": "Search emoji",
+    "close": "Close",
+    "loading": "Loading emoji…",
+    "noMatches": "No matches. Try another word.",
+    "groups": {
+      "0": "Smileys",
+      "1": "People",
+      "3": "Animals and nature",
+      "4": "Food and drink",
+      "5": "Travel and places",
+      "6": "Activities",
+      "7": "Objects",
+      "8": "Symbols",
+      "9": "Flags"
+    }
+  },
+  "categories": {
+    "movie": { "label": "Movie", "placeholder": "e.g. One Battle After Another" },
+    "album": { "label": "Album", "placeholder": "The record you kept coming back to" },
+    "song": { "label": "Song", "placeholder": "One track" },
+    "podcast": { "label": "Podcast episode", "placeholder": "Show and episode" },
+    "book": { "label": "Book", "placeholder": "Doesn't have to be new" },
+    "tv": { "label": "TV show", "placeholder": "Or a season of one" },
+    "wildcard": { "label": "Wildcard", "placeholder": "A place, a recipe, a habit…" }
+  },
+  "everyone": {
+    "title": "{count, plural, one {# person} other {# people}} shared",
+    "bubbles": "Bubbles",
+    "list": "List",
+    "addYours": "Add yours",
+    "empty": "Nobody has shared yet.",
+    "emptyAdd": "Be the first",
+    "you": "you",
+    "picks": "{count, plural, one {# pick} other {# picks}}",
+    "close": "Close"
+  },
+  "errors": {
+    "nameRequired": "Add your name so people know who this is.",
+    "nameTooLong": "That name is a bit long. Keep it under 40 characters.",
+    "emojiInvalid": "Pick an emoji for your bubble.",
+    "emojiTaken": "Someone just took that emoji. Pick another one.",
+    "pickRequired": "Fill in at least one thing you loved.",
+    "titleTooLong": "One of your picks is too long. Keep titles under 120 characters.",
+    "whyTooLong": "One of your whys is too long. Keep it under 500 characters.",
+    "closed": "Answers are closed, so this couldn't be saved.",
+    "tooMany": "Too many answers from this connection. Try again in an hour.",
+    "unknown": "Something went wrong saving your answers. Try again."
+  },
+  "notFound": {
+    "title": "Nothing here.",
+    "back": "Back to the start"
+  }
+}

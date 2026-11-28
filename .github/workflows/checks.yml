@@ -1,0 +1,61 @@
+# Checks every PR into trunk before it can be merged
+name: Checks
+
+on:
+  pull_request:
+    branches:
+      - trunk
+
+# A new push to the same PR cancels the run that's still going
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Checks
+    runs-on: ubuntu-latest
+
+    # SKIP_ENV_VALIDATION=1 lets postinstall's `prisma generate`, `next typegen`
+    # and `next build` load src/lib/env.ts without a database, as in the
+    # Dockerfile. Nothing here connects to the database.
+    env:
+      SKIP_ENV_VALIDATION: 1
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      # Matches the Dockerfile's `corepack prepare pnpm@10`
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      # --frozen-lockfile fails if package.json and pnpm-lock.yaml disagree.
+      # postinstall runs `prisma generate`, which also fails on an invalid schema.
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # ESLint also runs Prettier, so this checks formatting too
+      - name: Lint
+        run: pnpm lint
+
+      # tsc checks the route types in .next/types, which a fresh checkout
+      # doesn't have
+      - name: Generate route types
+        run: pnpm exec next typegen
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      # Catches what lint and tsc miss, such as server-only code imported
+      # into a client component or a page that fails to render at build time
+      - name: Build
+        run: pnpm build

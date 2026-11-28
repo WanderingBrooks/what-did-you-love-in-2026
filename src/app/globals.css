@@ -1,0 +1,222 @@
+/* CSS Variables - Design System */
+
+:root {
+  /* Colors */
+  --color-background: #f7f5fb;
+  --color-surface: #ffffff;
+  --color-text: #1d1a22;
+  --color-text-muted: #6c6574;
+  --color-border: rgba(29, 26, 34, 0.12);
+  --color-border-strong: rgba(29, 26, 34, 0.2);
+  /* The one recurring primary color: buttons, filled cards, active tab */
+  --color-accent: #ffc83d;
+  --color-accent-soft: color-mix(in srgb, var(--color-accent) 16%, #fff);
+  /* The accent darkened enough to read as text on the light background */
+  --color-accent-ink: color-mix(in srgb, var(--color-accent) 45%, #1d1a22);
+  --color-on-accent: #1d1a22;
+  --color-me: #1d1a22;
+  --color-danger: #c0392b;
+  --color-backdrop: rgba(29, 26, 34, 0.12);
+
+  /* Bubble colors, assigned in the order people answered (see .bubble-N) */
+  --bubble-0: #ffc83d;
+  --bubble-1: #ff8fc7;
+  --bubble-2: #3ddc97;
+  --bubble-3: #8fb4ff;
+  --bubble-4: #ff9f6b;
+  --bubble-5: #c9a7ff;
+  --bubble-6: #f4f0a0;
+  --bubble-7: #7fe0e8;
+
+  /* Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 0.75rem;
+  --spacing-lg: 1rem;
+  --spacing-xl: 1.5rem;
+  --spacing-xxl: 2rem;
+  --spacing-xxxl: 3rem;
+
+  /* Typography */
+  --font-family:
+    var(--font-dm-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-family-display:
+    var(--font-bricolage), ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Layout */
+  --column-width: 680px;
+  --page-gutter: max(16px, env(safe-area-inset-left, 0px));
+  --radius-card: 14px;
+  --radius-control: 10px;
+
+  --shadow-panel: 0 -12px 30px rgba(29, 26, 34, 0.12);
+  --z-index-panel: 10;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent-ink);
+  outline-offset: 2px;
+}
+
+/* Text utilities. CSS modules never set typography directly. */
+
+.text-display {
+  font-family: var(--font-family-display);
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.text-title {
+  font-family: var(--font-family-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.text-heading {
+  font-family: var(--font-family-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.text-lead {
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.text-body {
+  font-size: 0.9375rem;
+}
+
+.text-label {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.text-emphasis {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.text-small {
+  font-size: 0.8125rem;
+}
+
+.text-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.text-emoji-sm {
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+.text-emoji-md {
+  font-size: 1.625rem;
+  line-height: 1;
+}
+
+.text-emoji-lg {
+  font-size: 2.125rem;
+  line-height: 1;
+}
+
+.text-emoji-mascot {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+@media (min-width: 768px) {
+  .text-display {
+    font-size: 2.25rem;
+  }
+
+  .text-title {
+    font-size: 2.125rem;
+  }
+
+  .text-emoji-mascot {
+    font-size: 3.375rem;
+  }
+}
+
+/* Bubble background colors */
+.bubble-0 {
+  background: var(--bubble-0);
+}
+.bubble-1 {
+  background: var(--bubble-1);
+}
+.bubble-2 {
+  background: var(--bubble-2);
+}
+.bubble-3 {
+  background: var(--bubble-3);
+}
+.bubble-4 {
+  background: var(--bubble-4);
+}
+.bubble-5 {
+  background: var(--bubble-5);
+}
+.bubble-6 {
+  background: var(--bubble-6);
+}
+.bubble-7 {
+  background: var(--bubble-7);
+}
+.bubble-me {
+  background: var(--color-me);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,142 @@
+.form {
+  width: 100%;
+  max-width: var(--column-width);
+  margin: 0 auto;
+  padding: var(--spacing-xxl) var(--page-gutter) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.title,
+.intro {
+  margin: 0;
+}
+
+.intro {
+  color: var(--color-text-muted);
+  margin-bottom: var(--spacing-sm);
+}
+
+.card {
+  display: grid;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.filled {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.labelRow {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+}
+
+.hint {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.added {
+  color: var(--color-accent-ink);
+  font-weight: 700;
+}
+
+.input {
+  width: 100%;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-surface);
+  /* 16px stops iOS from zooming in on focus */
+  font-size: max(16px, 1rem);
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.8;
+}
+
+.why {
+  resize: vertical;
+  field-sizing: content;
+  min-height: 3.2em;
+}
+
+.note {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.emojiRow {
+  display: flex;
+  gap: var(--spacing-lg);
+  align-items: center;
+}
+
+.emojiButton {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-surface);
+  padding: 0;
+}
+
+.emojiText {
+  display: grid;
+  gap: var(--spacing-xs);
+  justify-items: start;
+}
+
+.textButton {
+  border: 0;
+  background: none;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.confirmed {
+  font-weight: 700;
+}
+
+.footer {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-sm);
+  padding: var(--spacing-md) 0
+    calc(var(--spacing-lg) + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(transparent, var(--color-background) 30%);
+}
+
+.submit {
+  width: 100%;
+}
+
+.error {
+  margin: 0;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-danger);
+  font-weight: 700;
+}
+
+@media (min-width: 768px) {
+  .form {
+    padding-top: var(--spacing-xxxl);
+  }
+}
