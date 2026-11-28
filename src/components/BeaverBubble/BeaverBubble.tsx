@@ -25,8 +25,16 @@ const BeaverBubble = () => {
     }
 
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let x = EDGE * 3;
-    let y = parent.clientHeight - bubble.offsetHeight - EDGE * 3;
+    // The server draws it in the bottom-left corner (see .bubble). Start the
+    // animation from wherever it is on screen, then position it by transform.
+    // Measured from the rendered box, not offsetLeft/Top, so it's also right
+    // when the effect runs again and the transform is already applied.
+    const box = bubble.getBoundingClientRect();
+    const parentBox = parent.getBoundingClientRect();
+    let x = box.left - parentBox.left;
+    let y = box.top - parentBox.top;
+
+    bubble.classList.add(classes.moving);
     let vx = VELOCITY.x;
     let vy = VELOCITY.y;
     let frame = 0;

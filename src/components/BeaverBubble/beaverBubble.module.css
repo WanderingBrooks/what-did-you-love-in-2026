@@ -1,7 +1,8 @@
+/* Where the server draws it, before the animation takes over */
 .bubble {
   position: absolute;
-  top: 0;
-  left: 0;
+  left: var(--spacing-xl);
+  bottom: var(--spacing-xl);
   z-index: 0;
   width: 72px;
   height: 72px;
@@ -10,6 +11,13 @@
   display: grid;
   place-items: center;
   pointer-events: none;
+}
+
+/* Added by BeaverBubble.tsx once it moves the bubble by transform */
+.moving {
+  top: 0;
+  left: 0;
+  bottom: auto;
 }
 
 @media (min-width: 768px) {
