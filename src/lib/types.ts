@@ -30,10 +30,20 @@ const submitResponseSchema = z
   }))
   .refine(input => Object.keys(input.picks).length > 0, 'pickRequired');
 
+// Identifies your own response: its id plus the secret only your browser has
+const myResponseSchema = z.object({
+  id: z.uuid('notYours'),
+  editKey: z.string().min(1, 'notYours').max(100, 'notYours'),
+});
+
 type Pick = { title: string; why: string };
 type Picks = Partial<Record<Category, Pick>>;
 
 type SubmitResponseInput = z.input<typeof submitResponseSchema>;
+type MyResponse = z.input<typeof myResponseSchema>;
+
+// Your own answer, loaded back into the form for editing
+type EditableResponse = { name: string; emoji: string; picks: Picks };
 
 // A response as the browser sees it. No createdAt: order is enough.
 type PublicResponse = {
@@ -54,6 +64,7 @@ type ErrorKey =
   | 'whyTooLong'
   | 'closed'
   | 'tooMany'
+  | 'notYours'
   | 'unknown';
 
 /**
@@ -71,9 +82,11 @@ export type {
   Pick,
   Picks,
   SubmitResponseInput,
+  MyResponse,
+  EditableResponse,
   PublicResponse,
   ErrorKey,
   ActionResult,
   ActionResultWithData,
 };
-export { submitResponseSchema };
+export { submitResponseSchema, myResponseSchema };

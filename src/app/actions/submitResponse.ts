@@ -4,8 +4,10 @@ import { headers } from 'next/headers';
 import { revalidatePath } from 'next/cache';
 import { Prisma } from '@/generated/prisma/client';
 import { getCountry } from '@/lib/country';
+import { createEditKey } from '@/lib/editKey';
 import { prisma } from '@/lib/prisma';
 import { allowSubmission } from '@/lib/rateLimit';
+import { isAnswersOpen } from '@/lib/responseAccess';
 import {
   type ActionResultWithData,
   type ErrorKey,
@@ -18,20 +20,15 @@ const getIp = ({ headerList }: { headerList: Headers }) =>
   headerList.get('x-forwarded-for')?.split(',')[0].trim() ??
   'unknown';
 
-const isOpen = async () => {
-  const setting = await prisma.setting.findUnique({ where: { id: 1 } });
-
-  return !setting?.closesAt || setting.closesAt > new Date();
-};
-
 /**
- * Saves one person's answers. Answers can't be edited afterwards. Returns
- * the new response's id so the browser can remember which bubble is theirs.
+ * Saves one person's answers. Returns the new response's id, so the browser
+ * can remember which bubble is theirs, and an edit key that lets that
+ * browser change the answers later.
  */
 const submitResponse = async (
   input: SubmitResponseInput,
-): Promise<ActionResultWithData<{ id: string }>> => {
-  if (!(await isOpen())) {
+): Promise<ActionResultWithData<{ id: string; editKey: string }>> => {
+  if (!(await isAnswersOpen())) {
     return { success: false, error: 'closed' };
   }
 
@@ -50,6 +47,8 @@ const submitResponse = async (
     };
   }
 
+  const editKey = createEditKey();
+
   try {
     const response = await prisma.response.create({
       data: {
@@ -57,13 +56,14 @@ const submitResponse = async (
         emoji: parsed.data.emoji,
         country: getCountry({ headerList }),
         picks: parsed.data.picks,
+        editKeyHash: editKey.hash,
       },
       select: { id: true },
     });
 
     revalidatePath('/everyone');
 
-    return { success: true, data: { id: response.id } };
+    return { success: true, data: { id: response.id, editKey: editKey.key } };
   } catch (error) {
     // Someone claimed the same emoji between page load and submit
     if (

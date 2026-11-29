@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { BUBBLE_COLOR_COUNT, MY_RESPONSE_KEY } from '@/lib/config';
+import { BUBBLE_COLOR_COUNT } from '@/lib/config';
 import { countryFlag } from '@/lib/emoji';
+import { readMyResponse } from '@/lib/myResponse';
 import type { PublicResponse } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { type BubblePerson, Bubbles } from '../Bubbles/Bubbles';
@@ -20,25 +21,21 @@ type EveryoneProps = {
 
 type View = 'bubbles' | 'list';
 
-const readMyResponseId = () => {
-  try {
-    return localStorage.getItem(MY_RESPONSE_KEY);
-  } catch {
-    return null;
-  }
-};
-
 /** The Everyone page: a header with flags, then bubbles or the list. */
 const Everyone = ({ responses, isOpen }: EveryoneProps) => {
   const t = useTranslations('everyone');
   const [view, setView] = useState<View>('bubbles');
   const [myId, setMyId] = useState<string | null>(null);
+  const [canEdit, setCanEdit] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   // localStorage only exists in the browser, so read it after hydration
   useEffect(() => {
+    const mine = readMyResponse();
+
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMyId(readMyResponseId());
+    setMyId(mine?.id ?? null);
+    setCanEdit(Boolean(mine?.editKey));
   }, []);
 
   const colorClassFor = useCallback(
@@ -149,6 +146,7 @@ const Everyone = ({ responses, isOpen }: EveryoneProps) => {
           person={selected}
           colorClass={colorClassFor(selected.id)}
           isMe={selected.id === myId}
+          canEdit={isOpen && canEdit && selected.id === myId}
           onClose={closePanel}
         />
       )}

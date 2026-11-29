@@ -7,20 +7,24 @@ datasource db {
   provider = "postgresql"
 }
 
-// One row per person who shared. Answers can't be edited, so there's no
-// updatedAt. To remove spam or a duplicate, delete the row by hand.
+// One row per person who shared. To remove spam or a duplicate, delete the
+// row by hand.
 model Response {
-  id        String   @id @default(uuid())
-  name      String
+  id          String   @id @default(uuid())
+  name        String
   // Unique: whoever picks an emoji first gets it
-  emoji     String   @unique
+  emoji       String   @unique
   // ISO 3166-1 alpha-2 code from Cloudflare's CF-IPCountry header. Null when
   // the header is missing or unknown (local dev, Tor).
-  country   String?
+  country     String?
   // { [category]: { title, why } } for the categories they filled in. See
   // src/lib/categories.ts for the keys.
-  picks     Json
-  createdAt DateTime @default(now())
+  picks       Json
+  // SHA-256 of the secret the browser that shared it keeps in localStorage.
+  // Whoever has that secret can edit the answer. Null for rows from before
+  // editing existed, which can't be edited.
+  editKeyHash String?
+  createdAt   DateTime @default(now())
 }
 
 // Single row (id 1). Answers are open while closesAt is null or in the

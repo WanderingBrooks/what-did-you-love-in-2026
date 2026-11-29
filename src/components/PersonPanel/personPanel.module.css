@@ -84,6 +84,11 @@
   border-top: 0;
 }
 
+.edit {
+  display: flex;
+  margin-top: var(--spacing-md);
+}
+
 .category {
   color: var(--color-text-muted);
 }

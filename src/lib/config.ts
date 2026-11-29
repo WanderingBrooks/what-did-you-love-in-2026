@@ -10,7 +10,15 @@ const BUBBLE_COLOR_COUNT = 8;
 const SUBMISSIONS_PER_HOUR = 5;
 
 // Where the browser remembers which response is yours, so your bubble can
-// say so. Not an account: clearing site data forgets it.
+// say so, and the secret that lets it edit that response. Not an account:
+// clearing site data or switching devices forgets both.
 const MY_RESPONSE_KEY = 'wdyl:my-response-id';
+const MY_EDIT_KEY = 'wdyl:my-edit-key';
 
-export { YEAR, BUBBLE_COLOR_COUNT, SUBMISSIONS_PER_HOUR, MY_RESPONSE_KEY };
+export {
+  YEAR,
+  BUBBLE_COLOR_COUNT,
+  SUBMISSIONS_PER_HOUR,
+  MY_RESPONSE_KEY,
+  MY_EDIT_KEY,
+};

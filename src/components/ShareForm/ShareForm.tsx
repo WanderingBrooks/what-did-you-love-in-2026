@@ -1,13 +1,20 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useEffect, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
+import { getMyResponse } from '@/app/actions/getMyResponse';
 import { submitResponse } from '@/app/actions/submitResponse';
+import { updateResponse } from '@/app/actions/updateResponse';
 import { CATEGORIES, type Category } from '@/lib/categories';
-import { MY_RESPONSE_KEY, YEAR } from '@/lib/config';
+import { YEAR } from '@/lib/config';
 import { DEFAULT_EMOJIS, countryFlag } from '@/lib/emoji';
-import type { ErrorKey, Pick } from '@/lib/types';
+import {
+  forgetMyResponse,
+  readMyResponse,
+  rememberMyResponse,
+} from '@/lib/myResponse';
+import type { ErrorKey, MyResponse, Pick, Picks } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { Button } from '../Button/Button';
 import { EmojiPicker } from '../EmojiPicker/EmojiPicker';
@@ -24,15 +31,22 @@ const emptyPicks = () =>
     CATEGORIES.map(category => [category, { title: '', why: '' }]),
   ) as Record<Category, Pick>;
 
-const rememberMyResponse = ({ id }: { id: string }) => {
-  try {
-    localStorage.setItem(MY_RESPONSE_KEY, id);
-  } catch {
-    // Private windows can refuse storage. Your bubble just won't say "you".
-  }
-};
+// Saved picks only hold the filled-in categories; the form needs all seven
+const toFormPicks = ({ picks }: { picks: Picks }) => ({
+  ...emptyPicks(),
+  ...Object.fromEntries(
+    Object.entries(picks).map(([category, pick]) => [
+      category,
+      { title: pick?.title ?? '', why: pick?.why ?? '' },
+    ]),
+  ),
+});
 
-/** The share form: name, bubble emoji and the seven categories. */
+/**
+ * The share form: name, bubble emoji and the seven categories. When this
+ * browser has already shared (and kept its edit key), it opens those
+ * answers for editing instead.
+ */
 const ShareForm = ({ taken: initialTaken, country }: ShareFormProps) => {
   const t = useTranslations();
   const locale = useLocale();
@@ -49,6 +63,42 @@ const ShareForm = ({ taken: initialTaken, country }: ShareFormProps) => {
   const [picks, setPicks] = useState(emptyPicks);
   const [error, setError] = useState<ErrorKey | null>(null);
   const [pending, startTransition] = useTransition();
+  // Set when editing your own answer, so submit updates instead of creating
+  const [editing, setEditing] = useState<MyResponse | null>(null);
+  // Your saved emoji, which the picker should still offer while editing
+  const [ownEmoji, setOwnEmoji] = useState<string | null>(null);
+  // False until we know whether to show a new form or your answers
+  const [ready, setReady] = useState(false);
+
+  // localStorage only exists in the browser, so check it after hydration
+  useEffect(() => {
+    const mine = readMyResponse();
+
+    if (!mine?.editKey) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setReady(true);
+
+      return;
+    }
+
+    const key = { id: mine.id, editKey: mine.editKey };
+
+    getMyResponse(key).then(result => {
+      if (result.success) {
+        setEditing(key);
+        setOwnEmoji(result.data.emoji);
+        setName(result.data.name);
+        setEmoji(result.data.emoji);
+        setEmojiPicked(true);
+        setPicks(toFormPicks({ picks: result.data.picks }));
+      } else if (result.error === 'notYours') {
+        // The answer was deleted, so stop treating it as yours
+        forgetMyResponse();
+      }
+
+      setReady(true);
+    });
+  }, []);
 
   const filledCount = CATEGORIES.filter(category =>
     picks[category].title.trim(),
@@ -73,27 +123,54 @@ const ShareForm = ({ taken: initialTaken, country }: ShareFormProps) => {
     }));
   };
 
+  const showError = ({ error: key }: { error: ErrorKey }) => {
+    if (key === 'emojiTaken') {
+      setTaken(current => [...current, emoji]);
+      setEmoji('');
+    }
+
+    setError(key);
+  };
+
   const submit = () => {
     setError(null);
 
     startTransition(async () => {
+      if (editing) {
+        const result = await updateResponse({
+          ...editing,
+          name,
+          emoji,
+          picks,
+        });
+
+        if (result.success) {
+          router.push('/everyone');
+
+          return;
+        }
+
+        showError({ error: result.error });
+
+        return;
+      }
+
       const result = await submitResponse({ name, emoji, picks });
 
       if (result.success) {
-        rememberMyResponse({ id: result.data.id });
+        rememberMyResponse(result.data);
         router.push('/everyone');
 
         return;
       }
 
-      if (result.error === 'emojiTaken') {
-        setTaken(current => [...current, emoji]);
-        setEmoji('');
-      }
-
-      setError(result.error);
+      showError({ error: result.error });
     });
   };
+
+  if (!ready) {
+    return null;
+  }
 
   return (
     <div className={classes.form}>
@@ -126,7 +203,7 @@ const ShareForm = ({ taken: initialTaken, country }: ShareFormProps) => {
               flag: countryFlag({ code: country as string }),
               country: countryName,
             })} · `}
-          {t('share.final')}
+          {editing ? t('share.editing') : t('share.final')}
         </p>
       </div>
 
@@ -216,15 +293,17 @@ const ShareForm = ({ taken: initialTaken, country }: ShareFormProps) => {
           </p>
         )}
         <Button className={classes.submit} onClick={submit} disabled={pending}>
-          {pending
-            ? t('share.submitting')
-            : t('share.submit', { count: filledCount })}
+          {editing && (pending ? t('share.saving') : t('share.save'))}
+          {!editing &&
+            (pending
+              ? t('share.submitting')
+              : t('share.submit', { count: filledCount }))}
         </Button>
       </div>
 
       {pickerOpen && (
         <EmojiPicker
-          taken={taken}
+          taken={taken.filter(option => option !== ownEmoji)}
           selected={emoji}
           onPick={picked => {
             setEmoji(picked);

@@ -9,9 +9,14 @@ answering are in the US, Sweden and Finland, but nothing is tied to those.
 These were settled while designing it. Keep the app this simple: don't
 bring any of the dropped features back without asking.
 
-- **No accounts.** No sign-in, no email, no editing after you share, no
-  admin page. Open/close answers and remove spam directly in the database
-  (see README).
+- **No accounts.** No sign-in, no email, no admin page. Open/close answers
+  and remove spam directly in the database (see README).
+- **Editing:** only from the browser you shared from. Sharing returns a
+  random edit key that the browser keeps in localStorage; the database
+  stores only its SHA-256 hash. With the key, `/share` opens your answers
+  for editing and your bubble's panel shows an edit button. Lose the key
+  (another device, cleared site data) and the answer can't be edited.
+  Edits stop when answers close.
 - **Screens:** a welcome note, the share form and the Everyone page. A
   Spotify Wrapped-style recap and a world map were tried and dropped.
 - **Form:** a name (required), an emoji for your bubble, then seven

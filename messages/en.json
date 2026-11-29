@@ -20,7 +20,8 @@
     "nameHint": "so people know it's you",
     "namePlaceholder": "First name or nickname",
     "from": "Answering from {flag} {country}",
-    "final": "Answers can't be changed after you share.",
+    "final": "You can edit your answers later from this device.",
+    "editing": "You're editing the answers you shared from this device.",
     "emojiLabel": "Pick your emoji",
     "chooseEmoji": "Choose a different emoji",
     "emojiNote": "Any emoji works, as long as nobody picked it first.",
@@ -29,7 +30,9 @@
     "added": "✓ added",
     "whyPlaceholder": "Why? (optional)",
     "submit": "Share {count, plural, =0 {your picks} one {# pick} other {# picks}} →",
-    "submitting": "Sharing…"
+    "submitting": "Sharing…",
+    "save": "Save changes →",
+    "saving": "Saving…"
   },
   "picker": {
     "search": "Search emoji",
@@ -66,7 +69,8 @@
     "emptyAdd": "Be the first",
     "you": "you",
     "picks": "{count, plural, one {# pick} other {# picks}}",
-    "close": "Close"
+    "close": "Close",
+    "edit": "Edit"
   },
   "errors": {
     "nameRequired": "Add your name so people know who this is.",
@@ -78,6 +82,7 @@
     "whyTooLong": "One of your whys is too long. Keep it under 500 characters.",
     "closed": "Answers are closed, so this couldn't be saved.",
     "tooMany": "Too many answers from this connection. Try again in an hour.",
+    "notYours": "This answer can't be edited from this device.",
     "unknown": "Something went wrong saving your answers. Try again."
   },
   "notFound": {

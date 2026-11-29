@@ -7,12 +7,15 @@ import { countryFlag } from '@/lib/emoji';
 import type { PublicResponse } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { Avatar } from '../Avatar/Avatar';
+import { ButtonLink } from '../Button/Button';
 import classes from './personPanel.module.css';
 
 type PersonPanelProps = {
   person: PublicResponse;
   colorClass: string;
   isMe: boolean;
+  // Your own answer, shared from this browser, while answers are open
+  canEdit: boolean;
   onClose: () => void;
 };
 
@@ -24,6 +27,7 @@ const PersonPanel = ({
   person,
   colorClass,
   isMe,
+  canEdit,
   onClose,
 }: PersonPanelProps) => {
   const t = useTranslations();
@@ -95,6 +99,11 @@ const PersonPanel = ({
             </div>
           );
         })}
+        {canEdit && (
+          <ButtonLink href="/share" className={classes.edit}>
+            {t('everyone.edit')}
+          </ButtonLink>
+        )}
       </div>
     </>
   );

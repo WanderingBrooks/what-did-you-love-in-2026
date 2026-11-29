@@ -5,8 +5,9 @@ episode, book, TV show and wildcard you loved this year (new in 2026 or new
 to you), then see what everyone else picked, as floating emoji bubbles or a
 list.
 
-No accounts. You give a name and pick an emoji (first come, first served),
-and answers can't be edited after you share. Country comes from Cloudflare's
+No accounts. You give a name and pick an emoji (first come, first served).
+The browser you shared from keeps a secret in localStorage that lets it edit
+your answers later; other devices can't. Country comes from Cloudflare's
 `CF-IPCountry` header.
 
 Next.js, Prisma and Postgres. It runs on the homelab box; the stack lives in
