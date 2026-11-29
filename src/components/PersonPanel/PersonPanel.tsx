@@ -98,9 +98,7 @@ const PersonPanel = ({
               </span>
               <span className="text-emphasis">{pick?.title}</span>
               {pick?.why && (
-                <span className={cn('text-body', classes.why)}>
-                  “{pick.why}”
-                </span>
+                <span className={cn('text-body', classes.why)}>{pick.why}</span>
               )}
             </div>
           );

@@ -43,6 +43,11 @@
   overflow-wrap: anywhere;
 }
 
+/* Keep the line breaks and spacing people typed */
+.why {
+  white-space: pre-wrap;
+}
+
 @media (min-width: 768px) {
   .list {
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));

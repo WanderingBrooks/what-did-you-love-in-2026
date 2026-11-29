@@ -95,6 +95,8 @@
 
 .why {
   color: var(--color-text-muted);
+  /* Keep the line breaks and spacing people typed */
+  white-space: pre-wrap;
 }
 
 @media (min-width: 768px) {

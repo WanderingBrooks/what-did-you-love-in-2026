@@ -50,7 +50,9 @@ const PickList = ({ responses, colorClassFor, onSelect }: PickListProps) => {
                     </span>
                     <span className={cn('text-small', classes.detail)}>
                       {response.name}
-                      {pick?.why && ` · “${pick.why}”`}
+                      {pick?.why && (
+                        <span className={classes.why}>{` · ${pick.why}`}</span>
+                      )}
                     </span>
                   </span>
                 </button>
