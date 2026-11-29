@@ -133,9 +133,6 @@ const ShareForm = ({ taken: initialTaken, country }: ShareFormProps) => {
       <div className={cn(classes.card, emoji && classes.filled)}>
         <span className={cn('text-label', classes.labelRow)}>
           {t('share.emojiLabel')}
-          <span className={cn('text-small', classes.hint)}>
-            {t('share.emojiHint')}
-          </span>
         </span>
         <div className={classes.emojiRow}>
           <button
