@@ -86,7 +86,7 @@
 
 .edit {
   display: flex;
-  margin-top: var(--spacing-md);
+  margin: var(--spacing-sm) 0 var(--spacing-md);
 }
 
 .category {

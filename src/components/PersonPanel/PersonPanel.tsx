@@ -82,6 +82,12 @@ const PersonPanel = ({
             ×
           </button>
         </div>
+        {/* Above the picks so it's visible without scrolling */}
+        {canEdit && (
+          <ButtonLink href="/share" className={classes.edit}>
+            {t('everyone.edit')}
+          </ButtonLink>
+        )}
         {categories.map(category => {
           const pick = person.picks[category];
 
@@ -99,11 +105,6 @@ const PersonPanel = ({
             </div>
           );
         })}
-        {canEdit && (
-          <ButtonLink href="/share" className={classes.edit}>
-            {t('everyone.edit')}
-          </ButtonLink>
-        )}
       </div>
     </>
   );
