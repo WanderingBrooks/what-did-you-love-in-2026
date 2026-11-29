@@ -17,6 +17,12 @@
   padding: 0;
   line-height: 1;
   will-change: transform;
+  /* Hidden until Bubbles.tsx has sized and placed them (see .ready) */
+  visibility: hidden;
+}
+
+.ready .bubble {
+  visibility: visible;
 }
 
 .bubble:hover {

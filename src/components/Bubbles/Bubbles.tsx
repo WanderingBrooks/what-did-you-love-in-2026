@@ -193,6 +193,8 @@ const Bubbles = ({ people, onSelect }: BubblesProps) => {
     };
 
     layout();
+    // Bubbles stay hidden until they have a size and position
+    container.classList.add(classes.ready);
 
     // Reduced motion: settle the starting overlaps once, then stop
     if (still) {

@@ -27,6 +27,9 @@ const Everyone = ({ responses, isOpen }: EveryoneProps) => {
   const [view, setView] = useState<View>('bubbles');
   const [myId, setMyId] = useState<string | null>(null);
   const [canEdit, setCanEdit] = useState(false);
+  // False until localStorage has been read. The server can't know whether
+  // this browser shared, so anything that depends on it waits for this.
+  const [loaded, setLoaded] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   // localStorage only exists in the browser, so read it after hydration
@@ -39,12 +42,14 @@ const Everyone = ({ responses, isOpen }: EveryoneProps) => {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setMyId(null);
       setCanEdit(false);
+      setLoaded(true);
 
       return;
     }
 
     setMyId(mine?.id ?? null);
     setCanEdit(Boolean(mine?.editKey));
+    setLoaded(true);
   }, [responses]);
 
   const colorClassFor = useCallback(
@@ -87,7 +92,7 @@ const Everyone = ({ responses, isOpen }: EveryoneProps) => {
 
   const selected = responses.find(response => response.id === selectedId);
   const closePanel = useCallback(() => setSelectedId(null), []);
-  const showAddYours = isOpen && !myId;
+  const showAddYours = isOpen && loaded && !myId;
 
   if (!responses.length) {
     return (
@@ -140,9 +145,15 @@ const Everyone = ({ responses, isOpen }: EveryoneProps) => {
         </div>
       </header>
 
-      {view === 'bubbles' ? (
+      {/* Wait for localStorage so your bubble is marked before the bubbles
+          start, instead of restarting them a moment later */}
+      {view === 'bubbles' && loaded && (
         <Bubbles people={people} onSelect={setSelectedId} />
-      ) : (
+      )}
+      {view === 'bubbles' && !loaded && (
+        <div className={classes.bubblesPlaceholder} />
+      )}
+      {view === 'list' && (
         <PickList
           responses={responses}
           colorClassFor={colorClassFor}

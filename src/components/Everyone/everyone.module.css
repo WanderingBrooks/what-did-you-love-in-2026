@@ -59,6 +59,10 @@
   color: var(--color-on-accent);
 }
 
+.bubblesPlaceholder {
+  flex: 1;
+}
+
 .addYours {
   flex: none;
   padding-block: var(--spacing-sm);
