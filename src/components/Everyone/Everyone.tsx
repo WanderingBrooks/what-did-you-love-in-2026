@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { BUBBLE_COLOR_COUNT } from '@/lib/config';
 import { countryFlag } from '@/lib/emoji';
-import { readMyResponse } from '@/lib/myResponse';
+import { forgetMyResponse, readMyResponse } from '@/lib/myResponse';
 import type { PublicResponse } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { type BubblePerson, Bubbles } from '../Bubbles/Bubbles';
@@ -33,10 +33,19 @@ const Everyone = ({ responses, isOpen }: EveryoneProps) => {
   useEffect(() => {
     const mine = readMyResponse();
 
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    // Your answer was removed from the database, so stop treating it as yours
+    if (mine && !responses.some(response => response.id === mine.id)) {
+      forgetMyResponse();
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setMyId(null);
+      setCanEdit(false);
+
+      return;
+    }
+
     setMyId(mine?.id ?? null);
     setCanEdit(Boolean(mine?.editKey));
-  }, []);
+  }, [responses]);
 
   const colorClassFor = useCallback(
     (id: string) => {

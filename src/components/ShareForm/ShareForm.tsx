@@ -83,21 +83,24 @@ const ShareForm = ({ taken: initialTaken, country }: ShareFormProps) => {
 
     const key = { id: mine.id, editKey: mine.editKey };
 
-    getMyResponse(key).then(result => {
-      if (result.success) {
-        setEditing(key);
-        setOwnEmoji(result.data.emoji);
-        setName(result.data.name);
-        setEmoji(result.data.emoji);
-        setEmojiPicked(true);
-        setPicks(toFormPicks({ picks: result.data.picks }));
-      } else if (result.error === 'notYours') {
-        // The answer was deleted, so stop treating it as yours
-        forgetMyResponse();
-      }
-
-      setReady(true);
-    });
+    getMyResponse(key)
+      .then(result => {
+        if (result.success) {
+          setEditing(key);
+          setOwnEmoji(result.data.emoji);
+          setName(result.data.name);
+          setEmoji(result.data.emoji);
+          setEmojiPicked(true);
+          setPicks(toFormPicks({ picks: result.data.picks }));
+        } else if (result.error === 'notYours') {
+          // The answer was deleted, so stop treating it as yours
+          forgetMyResponse();
+        }
+      })
+      // If loading fails (bad connection, server restarting), show the
+      // empty form rather than nothing
+      .catch(() => {})
+      .finally(() => setReady(true));
   }, []);
 
   const filledCount = CATEGORIES.filter(category =>

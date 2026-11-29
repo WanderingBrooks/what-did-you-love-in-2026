@@ -6,7 +6,7 @@ import { Prisma } from '@/generated/prisma/client';
 import { getCountry } from '@/lib/country';
 import { createEditKey } from '@/lib/editKey';
 import { prisma } from '@/lib/prisma';
-import { allowSubmission } from '@/lib/rateLimit';
+import { isRateLimited, recordSubmission } from '@/lib/rateLimit';
 import { isAnswersOpen } from '@/lib/responseAccess';
 import {
   type ActionResultWithData,
@@ -32,12 +32,6 @@ const submitResponse = async (
     return { success: false, error: 'closed' };
   }
 
-  const headerList = await headers();
-
-  if (!allowSubmission({ ip: getIp({ headerList }) })) {
-    return { success: false, error: 'tooMany' };
-  }
-
   const parsed = submitResponseSchema.safeParse(input);
 
   if (!parsed.success) {
@@ -45,6 +39,13 @@ const submitResponse = async (
       success: false,
       error: (parsed.error.issues[0]?.message as ErrorKey) ?? 'unknown',
     };
+  }
+
+  const headerList = await headers();
+  const ip = getIp({ headerList });
+
+  if (isRateLimited({ ip })) {
+    return { success: false, error: 'tooMany' };
   }
 
   const editKey = createEditKey();
@@ -61,6 +62,7 @@ const submitResponse = async (
       select: { id: true },
     });
 
+    recordSubmission({ ip });
     revalidatePath('/everyone');
 
     return { success: true, data: { id: response.id, editKey: editKey.key } };
