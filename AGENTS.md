@@ -48,12 +48,17 @@ bring any of the dropped features back without asking.
 ## Hosting
 
 Runs on the homelab box like cawgates, with the stacks in the
-[homelab](https://github.com/WanderingBrooks/homelab) repo. Only the dev
-stack (`stacks/what-did-you-love-in-2026-dev`, port 3002) exists so far.
-Production is planned at `2026.ajasonb.xyz`, following the cawgates pattern:
-its own Postgres and cloudflared, a `deploy.sh` target, nightly backups and
-a Gatus check. The dev stack bind-mounts this checkout by its path, so moving
-or renaming the folder means updating that path in the homelab compose file.
+[homelab](https://github.com/WanderingBrooks/homelab) repo.
+
+- **Production** (`stacks/what-did-you-love-in-2026`) is live at
+  `https://2026.ajasonb.xyz`: its own Postgres and cloudflared tunnel. A
+  systemd timer redeploys within 5 minutes of `trunk` moving, so pushing to
+  `trunk` ships. A nightly backup goes to Google Drive and there's a Gatus
+  check.
+- **Dev** (`stacks/what-did-you-love-in-2026-dev`, port 3002) runs
+  `next dev` with this checkout bind-mounted by its path
+  (`~/what-did-you-love-in-2026`), so moving or renaming the folder means
+  updating that path in the homelab compose file.
 
 # Coding Preferences
 
