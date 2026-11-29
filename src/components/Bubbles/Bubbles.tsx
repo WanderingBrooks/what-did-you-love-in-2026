@@ -1,6 +1,12 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import {
+  MAX_FRAME_SECONDS,
+  SPEED_SPREAD,
+  bubbleSpeed,
+  frameSeconds,
+} from '@/lib/motion';
 import { cn } from '@/lib/utils';
 import classes from './bubbles.module.css';
 
@@ -37,9 +43,11 @@ const MAX_SCALE = 1.6;
 const baseRadius = ({ pickCount, isMe }: BubblePerson) =>
   28 + pickCount * 4 + (isMe ? 6 : 0);
 
-const randomVelocity = () => {
+// Pixels per second in a random direction, slower when there are more bubbles
+const randomVelocity = ({ count }: { count: number }) => {
   const angle = Math.random() * Math.PI * 2;
-  const speed = 0.3 + Math.random() * 0.2;
+  const spread = 1 + (Math.random() * 2 - 1) * SPEED_SPREAD;
+  const speed = bubbleSpeed({ count }) * spread;
 
   return { vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed };
 };
@@ -79,7 +87,7 @@ const Bubbles = ({ people, onSelect }: BubblesProps) => {
           r: 0,
           x: width / 2 + Math.cos(angle) * width * 0.3,
           y: height / 2 + Math.sin(angle) * height * 0.3,
-          ...randomVelocity(),
+          ...randomVelocity({ count: people.length }),
         },
       ];
     });
@@ -109,11 +117,11 @@ const Bubbles = ({ people, onSelect }: BubblesProps) => {
       });
     };
 
-    const step = () => {
+    const step = ({ seconds }: { seconds: number }) => {
       bodies.forEach(body => {
         if (!still) {
-          body.x += body.vx;
-          body.y += body.vy;
+          body.x += body.vx * seconds;
+          body.y += body.vy * seconds;
         }
 
         if (body.x < body.r) {
@@ -176,9 +184,11 @@ const Bubbles = ({ people, onSelect }: BubblesProps) => {
     };
 
     let frame = 0;
+    let last = performance.now();
 
-    const tick = () => {
-      step();
+    const tick = (now = last) => {
+      step({ seconds: frameSeconds({ now, last }) });
+      last = now;
       frame = requestAnimationFrame(tick);
     };
 
@@ -187,7 +197,7 @@ const Bubbles = ({ people, onSelect }: BubblesProps) => {
     // Reduced motion: settle the starting overlaps once, then stop
     if (still) {
       for (let i = 0; i < 200; i++) {
-        step();
+        step({ seconds: MAX_FRAME_SECONDS });
       }
     } else {
       tick();
@@ -197,7 +207,7 @@ const Bubbles = ({ people, onSelect }: BubblesProps) => {
       layout();
 
       if (still) {
-        step();
+        step({ seconds: MAX_FRAME_SECONDS });
       }
     });
 

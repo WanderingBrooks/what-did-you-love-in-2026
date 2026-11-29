@@ -1,10 +1,11 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { DRIFT_SPEED_FAST, frameSeconds } from '@/lib/motion';
 import classes from './beaverBubble.module.css';
 
-// Pixels per frame in each direction, so it drifts diagonally
-const VELOCITY = { x: 0.75, y: -0.55 };
+// Direction it sets off in: up and to the right
+const ANGLE = -Math.atan2(0.55, 0.75);
 // Gap kept from the edges of the screen
 const EDGE = 8;
 
@@ -35,17 +36,20 @@ const BeaverBubble = () => {
     let y = box.top - parentBox.top;
 
     bubble.classList.add(classes.moving);
-    let vx = VELOCITY.x;
-    let vy = VELOCITY.y;
+    let vx = Math.cos(ANGLE) * DRIFT_SPEED_FAST;
+    let vy = Math.sin(ANGLE) * DRIFT_SPEED_FAST;
     let frame = 0;
+    let last = performance.now();
 
-    const tick = () => {
+    const tick = (now = last) => {
+      const seconds = frameSeconds({ now, last });
+      last = now;
       const maxX = parent.clientWidth - bubble.offsetWidth - EDGE;
       const maxY = parent.clientHeight - bubble.offsetHeight - EDGE;
 
       if (!still) {
-        x += vx;
-        y += vy;
+        x += vx * seconds;
+        y += vy * seconds;
 
         if (x < EDGE || x > maxX) {
           vx = x < EDGE ? Math.abs(vx) : -Math.abs(vx);
