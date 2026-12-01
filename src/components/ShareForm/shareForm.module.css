@@ -126,6 +126,10 @@
   width: 100%;
 }
 
+.editNote {
+  text-align: center;
+}
+
 .error {
   margin: 0;
   padding: var(--spacing-sm) var(--spacing-md);

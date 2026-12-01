@@ -200,14 +200,14 @@ const ShareForm = ({ taken: initialTaken, country }: ShareFormProps) => {
           value={name}
           onChange={event => setName(event.target.value)}
         />
-        <p className={cn('text-small', classes.note)}>
-          {countryName &&
-            `${t('share.from', {
+        {countryName && (
+          <p className={cn('text-small', classes.note)}>
+            {t('share.from', {
               flag: countryFlag({ code: country as string }),
               country: countryName,
-            })} · `}
-          {editing ? t('share.editing') : t('share.final')}
-        </p>
+            })}
+          </p>
+        )}
       </div>
 
       <div className={cn(classes.card, emoji && classes.filled)}>
@@ -302,6 +302,9 @@ const ShareForm = ({ taken: initialTaken, country }: ShareFormProps) => {
               ? t('share.submitting')
               : t('share.submit', { count: filledCount }))}
         </Button>
+        <p className={cn('text-small', classes.note, classes.editNote)}>
+          {editing ? t('share.editing') : t('share.final')}
+        </p>
       </div>
 
       {pickerOpen && (
